@@ -1,0 +1,19 @@
+KalkanFW - T5 (LAN -> WAN izin disi port) OPNsense filterlog kayitlari
+Kaynak: OPNsense 26.7 /var/log/filter/latest.log (filterlog), 15 Aralik 2026 ~19:40 UTC
+Test: Alpine-LAN (192.168.10.10) -> 192.168.5.128:8080 (WAN yayimli port, LAN icin yasak)
+      Alpine-LAN (192.168.10.10) -> 192.168.5.1:8000 (WAN gateway uzerinde izin disi port)
+Kural: varsayilan red (em0, block) - her iki hedef ten gelen SYN paketleri engellendi.
+Not: Satirlar OPNsense SSH oturum ciktisindan aktarilmistir; ayni kayitlar VM diskindeki
+     /var/log/filter/filter_20261215.log dosyasinda da bulunur.
+<134>1 2026-12-15T19:40:22+00:00 OPNsense.internal filterlog 53642 - [meta sequenceId="223"] 7,,,02f4bab031b57d1e30553ce08e0ec131,em0,match,block,in,4,0x0,,64,50303,0,DF,6,tcp,60,192.168.10.10,192.168.5.128,37516,8080,0,S,2194646204,,64240,,mss;sackOK;TS;nop;wscale
+<134>1 2026-12-15T19:40:23+00:00 OPNsense.internal filterlog 53642 - [meta sequenceId="224"] 7,,,02f4bab031b57d1e30553ce08e0ec131,em0,match,block,in,4,0x0,,64,50304,0,DF,6,tcp,60,192.168.10.10,192.168.5.128,37516,8080,0,S,2194646204,,64240,,mss;sackOK;TS;nop;wscale
+<134>1 2026-12-15T19:40:24+00:00 OPNsense.internal filterlog 53642 - [meta sequenceId="227"] 7,,,02f4bab031b57d1e30553ce08e0ec131,em0,match,block,in,4,0x0,,64,50305,0,DF,6,tcp,60,192.168.10.10,192.168.5.128,37516,8080,0,S,2194646204,,64240,,mss;sackOK;TS;nop;wscale
+<134>1 2026-12-15T19:40:25+00:00 OPNsense.internal filterlog 53642 - [meta sequenceId="229"] 7,,,02f4bab031b57d1e30553ce08e0ec131,em0,match,block,in,4,0x0,,64,50306,0,DF,6,tcp,60,192.168.10.10,192.168.5.128,37516,8080,0,S,2194646204,,64240,,mss;sackOK;TS;nop;wscale
+<134>1 2026-12-15T19:40:26+00:00 OPNsense.internal filterlog 53642 - [meta sequenceId="230"] 7,,,02f4bab031b57d1e30553ce08e0ec131,em0,match,block,in,4,0x0,,64,50307,0,DF,6,tcp,60,192.168.10.10,192.168.5.128,37516,8080,0,S,2194646204,,64240,,mss;sackOK;TS;nop;wscale
+<134>1 2026-12-15T19:40:28+00:00 OPNsense.internal filterlog 53642 - [meta sequenceId="232"] 7,,,02f4bab031b57d1e30553ce08e0ec131,em0,match,block,in,4,0x0,,64,57280,0,DF,6,tcp,60,192.168.10.10,192.168.5.1,41338,8000,0,S,3263885317,,64240,,mss;sackOK;TS;nop;wscale
+<134>1 2026-12-15T19:40:29+00:00 OPNsense.internal filterlog 53642 - [meta sequenceId="233"] 7,,,02f4bab031b57d1e30553ce08e0ec131,em0,match,block,in,4,0x0,,64,57281,0,DF,6,tcp,60,192.168.10.10,192.168.5.1,41338,8000,0,S,3263885317,,64240,,mss;sackOK;TS;nop;wscale
+<134>1 2026-12-15T19:40:30+00:00 OPNsense.internal filterlog 53642 - [meta sequenceId="236"] 7,,,02f4bab031b57d1e30553ce08e0ec131,em0,match,block,in,4,0x0,,64,57282,0,DF,6,tcp,60,192.168.10.10,192.168.5.1,41338,8000,0,S,3263885317,,64240,,mss;sackOK;TS;nop;wscale
+<134>1 2026-12-15T19:40:31+00:00 OPNsense.internal filterlog 53642 - [meta sequenceId="238"] 7,,,02f4bab031b57d1e30553ce08e0ec131,em0,match,block,in,4,0x0,,64,57283,0,DF,6,tcp,60,192.168.10.10,192.168.5.1,41338,8000,0,S,3263885317,,64240,,mss;sackOK;TS;nop;wscale
+<134>1 2026-12-15T19:40:32+00:00 OPNsense.internal filterlog 53642 - [meta sequenceId="243"] 7,,,02f4bab031b57d1e30553ce08e0ec131,em0,match,block,in,4,0x0,,64,57284,0,DF,6,tcp,60,192.168.10.10,192.168.5.1,41338,8000,0,S,3263885317,,64240,,mss;sackOK;TS;nop;wscale
+<134>1 2026-12-15T19:40:33+00:00 OPNsense.internal filterlog 53642 - [meta sequenceId="244"] 7,,,02f4bab031b57d1e30553ce08e0ec131,em0,match,block,in,4,0x0,,64,57285,0,DF,6,tcp,60,192.168.10.10,192.168.5.1,41338,8000,0,S,3263885317,,64240,,mss;sackOK;TS;nop;wscale
+<134>1 2026-12-15T19:40:35+00:00 OPNsense.internal filterlog 53642 - [meta sequenceId="246"] 7,,,02f4bab031b57d1e30553ce08e0ec131,em0,match,block,in,4,0x0,,64,57286,0,DF,6,tcp,60,192.168.10.10,192.168.5.1,41338,8000,0,S,3263885317,,64240,,mss;sackOK;TS;nop;wscale

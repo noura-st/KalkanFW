@@ -1,0 +1,8 @@
+﻿=== T6 SYN/connection flood + rate limit ===
+step1: kali 120 paralel HTTP baglantisi -> 192.168.5.128:8080 (connstorm.sh)
+step2: OPNsense pfctl -t virusprot -T show:
+   192.168.5.130   (kaynak virusprot tablosuna alindi)
+step3: kali (192.168.5.130) curl -> YANIT YOK (bloklu)
+step4: kali ikinci IP 192.168.5.131 curl -> 'DMZ web test' (farkli kaynak etkilenmedi)
+step5: pfctl -t virusprot -T flush -> 1 addresses deleted
+step6: kali curl -> 'DMZ web test' (geri geldi)
