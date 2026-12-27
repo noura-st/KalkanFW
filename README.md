@@ -7,8 +7,9 @@ olmak üzere üç bölgeli ağ, durum bilgili (stateful) kurallar, port yönlend
 ve loglama yapılandırıldı. 7 güvenlik senaryosu ve **1 saatlik kesintisiz yük testi** koşuldu.
 
 > **Teslim dosyaları (önce bunlara bakın):**
-> - Rapor (PDF, 7 sayfa, örnek rapor şablonu, mimari şema gömülü): [`Rapor/KalkanFW-Rapor.pdf`](Rapor/KalkanFW-Rapor.pdf)
+> - Rapor (PDF, 7 sayfa; Ağ ve Bilgi Güvenliği Araştırma Projesi Raporu şablonu — kapak ve kaynaklar hariç 5 sayfa): [`Rapor/KalkanFW-Rapor.pdf`](Rapor/KalkanFW-Rapor.pdf)
 > - Rapor (Word, düzenlenebilir): [`Rapor/KalkanFW-Rapor.docx`](Rapor/KalkanFW-Rapor.docx)
+> - Teslim kopyası (BMG_Ad_Soyad_OgrenciNo_KonuNo biçimi): [`Rapor/BMG_Nur_Satilmis_224410092_KalkanFW.pdf`](Rapor/BMG_Nur_Satilmis_224410092_KalkanFW.pdf)
 > - Kayıtlı demo (sessiz, 3:22): [`Demo/demo.mp4`](Demo/demo.mp4) · [açıklama](Demo/README.md)
 > - Rubrik uyum haritası: [`Rubric-Uyumluluk.md`](Rubric-Uyumluluk.md)
 > - Tüm kanıtlar: [`Kanitlar/`](Kanitlar/) · Tekrar üretme betikleri: [`Scripts/`](Scripts/)
@@ -18,7 +19,7 @@ ve loglama yapılandırıldı. 7 güvenlik senaryosu ve **1 saatlik kesintisiz y
 | Ölçüt | Sonuç |
 |---|---|
 | Kurulum | OPNsense 26.7 (FreeBSD 15.1), **1 vCPU / 1 GB RAM / 16 GB disk**, 3 NIC (WAN/LAN/DMZ) |
-| Güvenlik testleri | **7 / 7 PASS** (T1–T7) — beklenen/gerçekleşen tablo rapor §5.1 |
+| Güvenlik testleri | **7 / 7 PASS** (T1–T7) — beklenen/gerçekleşen tablo rapor §4, Tablo 4.1 |
 | 1 saatlik yük testi | **3600 sn, çökme/kesinti yok**; 4 paralel TCP akışı (~1,60 GB) |
 | CPU / RAM (yük altında) | CPU **%100'e** ulaştı (1 vCPU); RAM **350–550 MB** (1 GB altında, OOM yok) |
 | pf state | ort. 37, **maks. 343** (taşma yok) |
@@ -69,7 +70,7 @@ yapılandırma: [`Kanitlar/OPNsense-Config.xml`](Kanitlar/OPNsense-Config.xml) (
 
 Öne çıkan bulgu: **T4 sırasında test, kural boşluğunu yakaladı** — DMZ→WAN web kuralının
 hedefi "any" olduğu için DMZ→LAN:80'e de izin veriyordu. Açık "DMZ→LAN BLOCK (log)" kuralı
-eklendi ve T4 yeniden koşuldu. Ayrıntı rapor §5.1.
+eklendi ve T4 yeniden koşuldu. Ayrıntı rapor §4.
 
 ## 1 saatlik yük testi (3600 sn)
 
@@ -102,7 +103,7 @@ SSD (400–700) = **~3.600–4.250 TL**; 3 yıl toplam ~4.500–5.300 TL. Kaynak
 KalkanFW\ (bu depo)
 ├── README.md                    ← bu dosya
 ├── Rubric-Uyumluluk.md          ← rubrik maddeleri ve kanıt eşlemesi
-├── Rapor/                       ← KalkanFW-Rapor.pdf / .docx (örnek rapor şablonunda)
+├── Rapor/                       ← KalkanFW-Rapor.pdf / .docx (Ağ ve Bilgi Güvenliği Araştırma Projesi Raporu şablonunda)
 ├── Demo/                        ← demo.mp4 (sessiz demo, 3:22) + README
 ├── Resimler/                    ← logo, Sekil1-Mimari-Sema.svg/.png, T4 ekran görüntüleri
 ├── Kanitlar/                    ← test çıktıları, loglar, pcap, config, özet tablolar + README
@@ -115,12 +116,13 @@ KalkanFW\ (bu depo)
   eski PC üzerinde kurulum; 1 saatlik yük testi" istediği için bu değer bilinçli seçildi. Hoca'nın
   genel "DİKKAT EDİLECEK NOKTALAR" tablosundaki **≥2 vCPU / 2 GB** önerisi genel bir alt sınırdır
   (IDS/IPS için 4 GB); bu proje konusu gereği daha düşük kaynakla sınırların test edilmesini
-  amaçlar ve IDS/IPS içermez. Rapor §1 ve §7'de bu gerekçe yazılıdır. Ana makine 16 GB RAM ve
+  amaçlar ve IDS/IPS içermez. Rapor §1'de bu gerekçe yazılıdır; §4.1'de sınırlılık olarak
+  değerlendirilmiştir. Ana makine 16 GB RAM ve
   4 çekirdek/8 iş parçacığı ile genel öneriyi karşılar.
 - **İstemci/sunucu VM'leri Alpine Linux 3.25:** Genel tablo Ubuntu Server önerir; internet
   bağlantısı ~50 KB/s olduğundan Ubuntu indirilemedi. Alpine 3.25 RAM-live (384 MB) ile web,
   iperf3, SSH, ping, wget rolleri eksiksiz karşılandı; yük firewall'a binsin diye hafif tercih
-  edildi. Rapor §7'de sınırlılık olarak açıklandı.
+  edildi. Rapor §3'te test ortamı bu dağıtımla tanımlanmıştır.
 - **IDS/SIEM:** Suricata/Zeek/ELK kapsam dışıdır (proje konusu değil). Loglama OPNsense'in
   yerleşik `filterlog` kaydıyla yapılmıştır; raporda öneri olarak Suricata geçer.
 - **Etik kurallar:** Tüm saldırı/tarama testleri izole VMnet1/VMnet2/VMnet8 sanal ağlarında

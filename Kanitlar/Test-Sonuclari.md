@@ -24,14 +24,14 @@ Tarih: 2026-12-15/16 (lab saati UTC)
 - Sebep: `DMZ-WAN web (WEB_PORTS)` kuralı `destination any` olduğu için DMZ→LAN:80 trafiğine de izin veriyordu.
 - Çözüm: `opt1` arayüzüne açıkça **block kuralı** eklendi:
   `DMZ-LAN izolasyon (block)` (source=opt1, dest=lan, log=1, uuid 68313453-2c56-48fd-9988-3592a8e9ec91)
-- Sonra yeniden test: wget **Terminated (timeout)** → izolasyon sağlandı. Rapor §5.1'de T4 vaka çalışması olarak yer alır.
+- Sonra yeniden test: wget **Terminated (timeout)** → izolasyon sağlandı. Rapor §4'te T4 kapsamında ele alınır.
 
 ## Notlar
 
 - T6'da hping3 `--flood` (266.740 SYN, 0 yanıt) firewall'ı çökertmedi; state tablosu geçici olarak ~6.745 girişe çıktı.
-- Rate limit (`max-src-conn-rate 100/60`, `max-src-conn 500`, overload `<virusprot>`) **tamamlanmış bağlantı** fırtınasında tetiklendi; yarım açık SYN flood'unda koruma state tablosu limitleri + kernel SYN cookies ile sağlanıyor (rapor §5.1'deki T6 senaryosu tamamlanmış bağlantı fırtınasıdır).
+- Rate limit (`max-src-conn-rate 100/60`, `max-src-conn 500`, overload `<virusprot>`) **tamamlanmış bağlantı** fırtınasında tetiklendi; yarım açık SYN flood'unda koruma state tablosu limitleri + kernel SYN cookies ile sağlanıyor (rapordaki T6 senaryosu tamamlanmış bağlantı fırtınasıdır).
 - T6 testi sırasında kural `max-src-conn` değeri 10'a düşürülüp test edildi, sonrasında **500**'e geri alındı (mevcut config bu değer).
-- OPNsense WAN arayüzünde `reply-to` nedeniyle **on-link WAN kaynağından** (host 192.168.5.1) DNAT servisine erişim çalışmıyor; testler Kali (routed) üzerinden yapıldı. Rapor §7'de WAN'ın VMware NAT ile simüle edildiği belirtilir.
+- OPNsense WAN arayüzünde `reply-to` nedeniyle **on-link WAN kaynağından** (host 192.168.5.1) DNAT servisine erişim çalışmıyor; testler Kali (routed) üzerinden yapıldı. Rapor §3'te WAN'ın VMware Workstation ortamında Kali Linux ile simüle edildiği belirtilir.
 
 ## Kanıt dosya listesi (KalkanFW/Kanitlar)
 
@@ -81,7 +81,7 @@ Ek yük: HTTP kontrolü (10 sn'de bir, LAN→DMZ), ICMP ping (1 pps), WAN port-f
 2. **CPU doygunluğu:** 1 vCPU, durum bilgili yönlendirmede ~150-160 Mbit/s'te %99-100 CPU'ya ulaşıyor → pratik eşiği bu.
 3. **Bufferbloat collapse:** Uzun süreli doygunlukta (sanal e1000 + AQM yok) kuyruk şişiyor; RTT 10-50 sn'e çıkıyor, TCP çöküyor (3-8 Mbit/s), retransmit patlıyor. Sistemin kararlılığını etkilemedi ama verimlilik düştü.
 4. **İzleme hataları (düzeltildi):** monitor v1'in netstat kolon indeksleri FreeBSD 15'te hatalıydı (Ibytes=$8, Obytes=$11 olmalı) → v2 ile düzeltildi; ayrıca monitor ağır yük altında ara sıra bloklanıyor (pfctl/netstat) — 1 saatlik testte 39 satır üretebildi; kısa testlerde tam veri alındı. Throughput değerleri iperf3 JSON'dan alındı.
-5. **Saat kayması:** OPNsense VM saati NTP senkronize olmadı (2 saat geride) → host saatinden elle senkronize edildi; rapor §7'de sınırlılık olarak yer alır.
+5. **Saat kayması:** OPNsense VM saati NTP senkronize olmadı (2 saat geride) → host saatinden elle senkronize edildi; bu durum çalışma notlarında kayıtlıdır.
 
 ## Kanıt (bu faz)
 

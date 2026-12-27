@@ -58,7 +58,7 @@ iperf3 -s -D
 | `stability.sh` | Alpine-LAN | 1 pps ping + 10 sn'de bir HTTP kontrolü | `/tmp/ping_load.log`, `/tmp/web_load.log` |
 | `wan_monitor.sh` | Kali | 5 dk'da bir `curl http://192.168.5.128:8080/` | `/tmp/wan_load.log` |
 
-1 saatlik koşu (rapor §5.2) şu sırayla başlatıldı:
+1 saatlik koşu (rapor §4, Tablo 4.2) şu sırayla başlatıldı:
 ```sh
 # OPNsense
 sh /root/monitor_opnsense.sh 780 /root/loadtest.csv &
