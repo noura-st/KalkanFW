@@ -1,9 +1,8 @@
-# Scripts — Lab kurulumu, test komutları ve tekrar üretme
+# Scripts — Laboratuvar kurulumu, test komutları ve tekrar üretme
 
-Bu klasördeki betikler test sırasında kullanılanların temizlenmiş kopyalarıdır (parola içermez).
-Giriş hesapları laboratuvar notlarındadır; rapor ve repoda parola bulunmaz.
+Bu klasördeki betikler test ortamında kullanılan betiklerin arındırılmış kopyalarıdır; kimlik bilgisi içermez. Giriş bilgileri bu depoda yer almaz.
 
-## 1) Lab ortamı (VMware Workstation 26.0.1)
+## 1) Laboratuvar ortamı (VMware Workstation 26.0.1)
 
 | VM | vCPU/RAM/Disk | NIC'ler | Rol |
 |---|---|---|---|
@@ -17,13 +16,13 @@ Sanal ağlar:
 - VMnet2 (host-only): 192.168.20.0/24 — host adaptörü kapalı (izolasyon).
 - VMnet8 (NAT): 192.168.5.0/24 — gateway 192.168.5.2.
 
-WAN arayüzünde `block private networks` lab gereği kapatılmıştır (tüm WAN 192.168.5.0/24 özel ağıdır).
+WAN arayüzünde `block private networks` laboratuvar gereği kapatılmıştır (tüm WAN 192.168.5.0/24 özel ağıdır).
 IPv6 devre dışıdır. Kuralların tamamı `../Kanitlar/OPNsense-Config.xml` içinde, etkin pf çıktısı
 `../Kanitlar/pf-kurallari.txt` içindedir.
 
 ## 2) Alpine VM'lerini RAM-live başlatma (her açılışta)
 
-Alpine 3.25 `alpine-standard-...iso` ile açılır, root konsolda parolasız oturum açılır:
+Alpine 3.25 `alpine-standard-...iso` ile açılır, root oturumu ile konsola girilir:
 
 ```sh
 # Alpine-DMZ (192.168.20.10)
@@ -98,14 +97,14 @@ değişkeninden okunur) test sırasında kullanılan betiklerdir:
 ```bash
 export OPN_URL=https://192.168.10.1
 export OPN_USER=root
-export OPN_PASS='<lab-parolasi>'
+export OPN_PASS='<opnsense-root-password>'
 python3 add_aliases.py          # alias'lar + alias reconfigure
 python3 configure_firewall.py   # kurallar + DNAT + apply
 ```
 Cihaz üzerindeki nihai ayarın birebir kopyası için `../Kanitlar/OPNsense-Config.xml` yedeğini
 kullanmak daha güvenlidir (API betikleri örnek/tekrar üretim amaçlıdır).
 
-## 7) Bilinen sınırlama
+## 7) Monitör notu
 
 `monitor_opnsense.sh` sürüm 2 (bu dosya) doğru netstat sütunlarını kullanır; 1 saatlik koşuda
 CPU doygunluğu SSH komutlarını yavaşlattığından monitör 39 örneği kaydedebildi. Bu yüzden

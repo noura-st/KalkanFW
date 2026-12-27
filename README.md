@@ -1,18 +1,17 @@
 # KalkanFW — Eski PC / Mini PC Üzerinde Düşük Maliyetli Firewall Cihazı
 
 Atıl bir x86/mini PC'nin açık kaynak bir güvenlik duvarı cihazına dönüştürülmesinin
-**uygulanabilirliğini ölçerek kanıtlayan** final projesi. Güvenlik duvarı, proje şartnamesindeki
-"düşük kaynaklı VM (1 vCPU, 1 GB)" koşuluyla **OPNsense 26.7** üzerinde kuruldu; WAN, LAN ve DMZ
+**uygulanabilirliğini ölçerek kanıtlayan** sistem projesi. Güvenlik duvarı, düşük kaynaklı
+ortam koşulu olan **1 vCPU / 1 GB RAM** ile **OPNsense 26.7** üzerinde kuruldu; WAN, LAN ve DMZ
 olmak üzere üç bölgeli ağ, durum bilgili (stateful) kurallar, port yönlendirme (DNAT), hız limiti
 ve loglama yapılandırıldı. 7 güvenlik senaryosu ve **1 saatlik kesintisiz yük testi** koşuldu.
 
-> **Teslim dosyaları (önce bunlara bakın):**
+> **Teslim dosyaları:**
 > - Rapor (PDF, 7 sayfa; Ağ ve Bilgi Güvenliği Araştırma Projesi Raporu şablonu — kapak ve kaynaklar hariç 5 sayfa): [`Rapor/KalkanFW-Rapor.pdf`](Rapor/KalkanFW-Rapor.pdf)
 > - Rapor (Word, düzenlenebilir): [`Rapor/KalkanFW-Rapor.docx`](Rapor/KalkanFW-Rapor.docx)
-> - Teslim kopyası (BMG_Ad_Soyad_OgrenciNo_KonuNo biçimi): [`Rapor/BMG_Nur_Satilmis_224410092_KalkanFW.pdf`](Rapor/BMG_Nur_Satilmis_224410092_KalkanFW.pdf)
-> - Kayıtlı demo (sessiz, 3:22): [`Demo/demo.mp4`](Demo/demo.mp4) · [açıklama](Demo/README.md)
-> - Rubrik uyum haritası: [`Rubric-Uyumluluk.md`](Rubric-Uyumluluk.md)
-> - Tüm kanıtlar: [`Kanitlar/`](Kanitlar/) · Tekrar üretme betikleri: [`Scripts/`](Scripts/)
+> - Teslim kopyası (BMG_Ad_Soyad_OgrenciNo_KonuNo.pdf biçimi): [`Rapor/BMG_Nur_Satilmis_224410092_KalkanFW.pdf`](Rapor/BMG_Nur_Satilmis_224410092_KalkanFW.pdf)
+> - Demo videosu (sessiz, 3:22): [`Demo/demo.mp4`](Demo/demo.mp4) · [açıklama](Demo/README.md)
+> - Kanıtlar: [`Kanitlar/`](Kanitlar/) · Tekrar üretme betikleri: [`Scripts/`](Scripts/)
 
 ## Tek bakışta sonuçlar
 
@@ -27,7 +26,7 @@ ve loglama yapılandırıldı. 7 güvenlik senaryosu ve **1 saatlik kesintisiz y
 | Uygulama eşiği (karakterizasyon) | Tek akışta **~159 Mbit/s** (CPU ~%99–100); uzun doygunlukta kuyruk şişmesi (10–50 sn RTT) |
 | Enerji (model) | HP T620 Plus: **~284 TL/yıl** (10 W ort., 3,24 TL/kWh); eski masaüstü: ~1.560 TL/yıl |
 | Maliyet (BOM) | HP T620 Plus + NIC + SSD ≈ **3.600–4.250 TL**; TP-Link ER605: 5.362–7.628 TL; UTM: + yıllık lisans |
-| Test tarihleri | 15–16 Aralık 2026 (lab saati UTC) |
+| Test tarihleri | 15–16 Aralık 2026 (laboratuvar saati UTC) |
 
 ## Mimari
 
@@ -84,8 +83,9 @@ eklendi ve T4 yeniden koşuldu. Ayrıntı rapor §4.
 - Karakterizasyon: tek akışta 159 Mbit/s; 60 sn'de 7,9 Mbit/s (doygunluk sonrası düşüş).
 - Yorum: 1 vCPU/1 GB'da kararlılık korunur; sanal e1000 kuyruğu ve AQM olmaması nedeniyle
   uzun süreli doygunlukta bufferbloat / TCP collapse görülür. Üretim önerisi: AQM + 2 çekirdek/2 GB.
-- Dürüst not: monitör yük altında 39 örnek alabildi; throughput `iperf3 JSON`'dan hesaplandı
-  (CSV'deki arayüz hızı sütunlarında v1 kolon indeksi hatası vardı; rapor hesabında kullanılmadı).
+- Ölçüm notu: monitör yük altında 39 örnek kaydedebildi; throughput değerleri `iperf3` JSON
+  çıktısından hesaplandı (monitör CSV'sindeki arayüz hızı sütunları v1 kolon indeksi hatası
+  nedeniyle kullanılmadı).
 
 ## Enerji ve maliyet (model)
 
@@ -102,35 +102,28 @@ SSD (400–700) = **~3.600–4.250 TL**; 3 yıl toplam ~4.500–5.300 TL. Kaynak
 ```
 KalkanFW\ (bu depo)
 ├── README.md                    ← bu dosya
-├── Rubric-Uyumluluk.md          ← rubrik maddeleri ve kanıt eşlemesi
 ├── Rapor/                       ← KalkanFW-Rapor.pdf / .docx (Ağ ve Bilgi Güvenliği Araştırma Projesi Raporu şablonunda)
 ├── Demo/                        ← demo.mp4 (sessiz demo, 3:22) + README
-├── Resimler/                    ← logo, Sekil1-Mimari-Sema.svg/.png, T4 ekran görüntüleri
+├── Resimler/                    ← logo ve mimari şema (SVG/PNG)
 ├── Kanitlar/                    ← test çıktıları, loglar, pcap, config, özet tablolar + README
-└── Scripts/                     ← monitör, yük, kararlılık, WAN/API betikleri + lab komutları
+└── Scripts/                     ← monitör, yük, kararlılık, WAN/API betikleri + README
 ```
 
-## Şartnameye ve genel öneri tablosuna uyum (önemli açıklamalar)
+## Kapsam ve tasarım tercihleri
 
-- **Firewall 1 vCPU / 1 GB:** Proje konusu açıkça "Düşük kaynaklı VM (1 vCPU, 1 GB) veya fiziksel
-  eski PC üzerinde kurulum; 1 saatlik yük testi" istediği için bu değer bilinçli seçildi. Hoca'nın
-  genel "DİKKAT EDİLECEK NOKTALAR" tablosundaki **≥2 vCPU / 2 GB** önerisi genel bir alt sınırdır
-  (IDS/IPS için 4 GB); bu proje konusu gereği daha düşük kaynakla sınırların test edilmesini
-  amaçlar ve IDS/IPS içermez. Rapor §1'de bu gerekçe yazılıdır; §4.1'de sınırlılık olarak
-  değerlendirilmiştir. Ana makine 16 GB RAM ve
-  4 çekirdek/8 iş parçacığı ile genel öneriyi karşılar.
-- **İstemci/sunucu VM'leri Alpine Linux 3.25:** Genel tablo Ubuntu Server önerir; internet
-  bağlantısı ~50 KB/s olduğundan Ubuntu indirilemedi. Alpine 3.25 RAM-live (384 MB) ile web,
-  iperf3, SSH, ping, wget rolleri eksiksiz karşılandı; yük firewall'a binsin diye hafif tercih
-  edildi. Rapor §3'te test ortamı bu dağıtımla tanımlanmıştır.
-- **IDS/SIEM:** Suricata/Zeek/ELK kapsam dışıdır (proje konusu değil). Loglama OPNsense'in
-  yerleşik `filterlog` kaydıyla yapılmıştır; raporda öneri olarak Suricata geçer.
-- **Etik kurallar:** Tüm saldırı/tarama testleri izole VMnet1/VMnet2/VMnet8 sanal ağlarında
-  yapıldı; gerçek/okul ağına trafik çıkmadı. Hazır zararlı yazılım kullanılmadı (yalnız nmap,
-  hping3, curl, iperf3, ping, tcpdump). Rapor/depoda gerçek parola/lisans yok; config'deki parola
-  özeti maskelendi. (Bu depo halka açık olabilir diye maskeleme yapıldı.)
-- **Metasploitable / DVWA / tcpreplay:** Bu proje konusu gereği kullanılmadı; pcap `tcpdump` ile
-  alındı. Bu maddeler zorunlu değildir; istenirse eklenebilir.
+- **Kaynak sınırı (1 vCPU / 1 GB):** Güvenlik duvarı, düşük kaynaklı ortam koşullarını ölçmek için
+  bilinçli olarak 1 vCPU / 1 GB RAM ile sınırlandırılmıştır. IDS/IPS, VPN ve yüksek erişilebilirlik
+  (CARP) bu çalışmanın kapsamı dışındadır; üretim ortamı için 2 vCPU / 2 GB ve ek güvenlik modülleri
+  önerilir. Test ana makinesi 16 GB RAM ve 4 çekirdek / 8 iş parçacığına sahiptir.
+- **İstemci/sunucu sistemleri:** Test ortamında hafif Alpine Linux 3.25 (RAM-live, 384 MB)
+  kullanılmıştır; web sunucusu, iperf3, SSH ve ping rolleri eksiksiz karşılanmıştır.
+- **Loglama:** OPNsense'in yerleşik `filterlog` altyapısı kullanılmıştır. Suricata tabanlı IDS/IPS
+  raporda gelecek çalışma olarak önerilmiştir.
+- **Test ortamı:** Tüm testler izole VMnet1/VMnet2/VMnet8 sanal ağlarında yürütülmüştür; gerçek ağa
+  trafik çıkmamıştır. Yalnızca standart araçlar (nmap, hping3, curl, iperf3, ping, tcpdump, Wireshark)
+  kullanılmıştır.
+- **Güvenlik ve gizlilik:** Depoda gerçek parola veya lisans bilgisi bulunmaz; yapılandırma
+  yedeğindeki parola özeti maskelenmiştir.
 
 ## Sürümler ve ortam
 
@@ -139,16 +132,18 @@ Alpine Linux 3.25.0 · iperf3 3.22.1 · mini_httpd 1.30 · dropbear 2026.94 ·
 host: i7-1165G7, 16 GB RAM, 4 çekirdek/8 iş parçacığı. Test tarihleri: **15–16 Aralık 2026**.
 Kurulum adımları ve tüm test komutları: [`Scripts/README.md`](Scripts/README.md).
 
-## Sınırlılıklar ve geliştirilebilir yönler
+## Sınırlılıklar ve gelecek çalışmalar
 
-- Fiziksel atıl PC edinilemedi → enerji ölçülmedi, model kullanıldı (wattmetre ile doğrulanmalı).
-- Sanal e1000 kuyrukları ve AQM yokluğu → uzun doygunlukta bufferbloat; gerçek NIC'te daha iyi
-  olabilir. Öneriler: fq_codel/AQM, 2 çekirdek/2 GB, Intel NIC.
-- Tek düğüm (HA yok), IDS/IPS ve VPN kapsam dışı; öneriler: CARP yedeklilik, Suricata, WireGuard.
-- OPNsense VM saati NTP olmadan kaydı, sonra elle senkronlandı; log saatleri ± saat payı içerebilir.
-- WAN, VMware NAT ile simüle edildi; gerçek ISP/on-link koşulları test edilmedi.
+- Fiziksel atıl PC edinilemedi; enerji tüketimi ölçülmedi ve yayınlanmış verilerden modellendi
+  (gerçek donanımda wattmetre ile doğrulanmalıdır).
+- Sanal e1000 arayüzleri ve AQM yokluğu nedeniyle uzun süreli doygunlukta bufferbloat görüldü;
+  üretimde fq_codel/AQM, 2 vCPU / 2 GB ve Intel NIC önerilir.
+- Tek düğüm kullanıldı; yüksek erişilebilirlik (CARP), IDS/IPS (Suricata) ve VPN (WireGuard)
+  gelecek çalışmalar kapsamındadır.
+- OPNsense VM saati NTP olmadan kaydı ve sonradan elle senkronlandı; log saatleri bu payı içerebilir.
+- WAN, VMware NAT ile simüle edildi; gerçek ISP ve on-link koşulları test edilmedi.
 
-## Kaynakça ve teşekkür
+## Kaynakça
 
 Kaynakça raporun sonundadır (OPNsense/FreeBSD dokümantasyonu, NIST SP 800-41, ServeTheHome,
 ParkyTowers, EPDK tarife özetleri, sahibinden.com, Akakçe, iperf3, nmap, Alpine Wiki).

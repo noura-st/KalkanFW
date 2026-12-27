@@ -1,3 +1,4 @@
+"""OPNsense REST API için oturum ve CSRF yönetimi sağlayan minimal istemci."""
 import os
 import re
 import time
@@ -5,14 +6,14 @@ import requests
 import urllib3
 
 urllib3.disable_warnings()
-# Lab ortami icin: OPN_URL, OPN_USER, OPN_PASS ortam degiskenleri (parola kodda tutulmaz)
+# Kimlik bilgileri ortam değişkenlerinden okunur; kod içinde parola tutulmaz.
 BASE = os.environ.get('OPN_URL', 'https://192.168.10.1').rstrip('/')
 USER = os.environ['OPN_USER']
 PASS = os.environ['OPN_PASS']
 
 
 class OPN:
-    """OPNsense 26.7 REST API icin minimal istemci (oturum + CSRF)."""
+    """OPNsense 26.7 web arayüzü üzerinden API isteği gönderir."""
 
     def __init__(self):
         self.s = requests.Session()

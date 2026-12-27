@@ -1,14 +1,14 @@
 # Enerji Tüketimi ve Maliyet Modeli (KalkanFW)
 
-Tarih: 2026-12-16 · Not: Fiziksel atıl PC bu labda mevcut olmadığından tüketim
-**ölçümlü değil, yayınlanmış ölçüm verileri üzerinden modellenmiştir** (sınırlılık).
-Sanal lab ölçümü (VM) cihaz enerjisi yerine geçmez; host tüketimi ölçülmedi.
+Tarih: 2026-12-16 · Not: Fiziksel atıl PC bu çalışmada mevcut olmadığından tüketim
+**ölçülmemiş, yayınlanmış ölçüm verileri üzerinden modellenmiştir** (sınırlılık).
+Sanal makine ölçümü cihaz enerjisi yerine geçmez; ana makine tüketimi ölçülmemiştir.
 
 ## 1) Tarife (kaynak: EPDK mesken tarifesinin yayın özetleri, Nisan-Ekim 2026)
 
 - Mesken düşük kademe (≤8 kWh/gün): **3,24 TL/kWh** (vergiler dahil)
 - Mesken yüksek kademe (>8 kWh/gün): ~**4,86 TL/kWh**
-- 24/7 çalışan bir firewall günlük <1 kWh tükettiğinden **düşük kademe (3,24 TL/kWh)** kullanılır.
+- 7/24 çalışan bir güvenlik duvarı günlük <1 kWh tükettiğinden **düşük kademe (3,24 TL/kWh)** kullanılır.
 
 ## 2) Aday donanım enerji modeli (8.760 saat/yıl)
 
@@ -19,8 +19,8 @@ Sanal lab ölçümü (VM) cihaz enerjisi yerine geçmez; host tüketimi ölçül
 | Intel N100 mini PC (tipik) | 6-8 | 20-25 | 12 | 105 | ~340 TL | ~1.020 TL | tipik yayın değeri (ölçüm değil) |
 | Eski masaüstü (i5-6500 sınıfı) | 40-60 | 70-100 | 55 | 482 | ~1.560 TL | ~4.680 TL | tipik yayın değeri (ölçüm değil) |
 
-> T620 Plus 3 yılda enerjiye ~850 TL öderken eski masaüstü ~4.700 TL öder —
-> "atıl PC'yi firewall yapmak" için **düşük güçlü thin client > eski masaüstü** bulgusu.
+> Üç yıllık enerji maliyeti T620 Plus için ~850 TL, eski masaüstü için ~4.700 TL'dir;
+> atıl donanım senaryosunda düşük güçlü thin client belirgin biçimde daha uygundur.
 
 ## 3) BOM — önerilen üretim yapılandırması ("atıl donanım" senaryosu)
 
@@ -47,12 +47,12 @@ Sanal lab ölçümü (VM) cihaz enerjisi yerine geçmez; host tüketimi ölçül
 altında tutar ve yıllık işletme maliyeti ~285 TL/yıl seviyesindedir. Kurumsal UTM'de
 lisans yıllık tekrar eden maliyettir.
 
-## 5) Bu labın (sanal) maliyeti
+## 5) Sanal laboratuvar ortamının maliyeti
 
-- Donanım: mevcut laptop (atıl kabul edilemez; test platformu) — 0 TL ek maliyet
-- Yazılım: 0 TL (OPNsense CE, Alpine, Kali)
-- Sanal VM'de cihaz enerjisi ölçülemedi → sınırlılık; üretim cihazı için wattmetre ile
-  doğrulama önerilir (BOM'da wattmetre bu amaçla listelendi).
+- Donanım: mevcut dizüstü bilgisayar (test platformu) — 0 TL ek maliyet
+- Yazılım: 0 TL (OPNsense CE, Alpine Linux, Kali Linux)
+- Sanal makinede cihaz enerjisi ölçülemedi → sınırlılık; üretim cihazı için wattmetre ile
+  doğrulama önerilir (BOM'da wattmetre bu amaçla listelenmiştir).
 
 ## Kaynaklar
 

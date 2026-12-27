@@ -9,7 +9,7 @@ SONUÇLAR
 - Çökme / firewall kesintisi: YOK (3600 s tamamlandı)
 - iperf3 gönderilen: 1.595.408.384 bayt (~1,60 GB), 3,55 Mbit/s ortalama, 72.063 yeniden iletim
 - iperf3 alınan:     1.590.820.864 bayt, 3,53 Mbit/s ortalama
-- Ping (LAN→DMZ, 1 pps): 3359 yanıt / 241 kayıp (%6,69); RTT ort. 10.159 ms, maks. 50.228 ms
+- Ping (LAN→DMZ, 1 pps): 3359 yanıt / 241 kayıp (%6,69); RTT ort. 10,2 sn, maks. 50,2 sn
 - HTTP kontrolü (10 sn'de bir): 148 OK / 1 FAIL
 - WAN port-forward kontrolü (5 dk'da bir): 12 / 12 → HTTP 200
 - OPNsense monitor (5 sn'de bir; yük altında 39 örnek alınabildi):

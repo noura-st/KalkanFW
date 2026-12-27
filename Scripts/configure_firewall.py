@@ -1,4 +1,5 @@
 import json
+"""KalkanFW güvenlik duvarı kural setini ve WAN DNAT kuralını OPNsense API ile uygular."""
 from opn import OPN
 
 o = OPN()
@@ -48,7 +49,7 @@ rules = [
     base_rule(9, 'lan', 'tcp', '192.168.10.2', '(self)', 'LAN admin SSH to firewall (host .2)', dport='22', log='1'),
 ]
 
-# existing rules
+# Mevcut kuralları getir
 r = o.get('/api/firewall/filter/searchRule', params={'current': 1, 'rowCount': 200})
 data = r.json()
 existing = {row.get('description', ''): row for row in data.get('rows', [])}
@@ -67,14 +68,14 @@ if not ok_all:
     print('RULE ADD FAILED - not deleting defaults')
     raise SystemExit(1)
 
-# delete default allow LAN rules only after our rules are in place
+# Varsayılan LAN kurallarını yalnızca özel kurallar eklendikten sonra kaldır
 for desc in ('Default allow LAN to any rule', 'Default allow LAN IPv6 to any rule'):
     if desc in existing:
         uuid = existing[desc]['uuid']
         r = o.post_json('/api/firewall/filter/delRule/' + uuid, {})
         print('DEL', desc, '->', r.status_code, r.text[:400])
 
-# DNAT port forward
+# DNAT port yönlendirmesi
 r = o.get('/api/firewall/d_nat/search_rule', params={'current': 1, 'rowCount': 200})
 dn = r.json()
 existing_dn = {row.get('descr', ''): row for row in dn.get('rows', [])}
